@@ -18,10 +18,11 @@ app.get('/my-first-ai-agent', (req, res) => {
 
 // Call claude CLI via subprocess — uses SSO login, no API key needed
 // Runs from /tmp so project CLAUDE.md rules don't interfere
-function callClaude(prompt, systemPrompt) {
+function callClaude(prompt, systemPrompt, model = null) {
   return new Promise((resolve, reject) => {
     const fullPrompt = systemPrompt ? `${systemPrompt}\n\n${prompt}` : prompt;
     const args = ['-p', fullPrompt, '--output-format', 'text'];
+    if (model) args.push('--model', model);
 
     const proc = spawn('claude', args, { cwd: '/tmp' });
     let output = '';
@@ -59,22 +60,28 @@ async function runResearchAgent(topic, scope, depth, res) {
     `latest developments and real-world examples of: ${topic}`,
   ];
 
-  for (const query of searches) {
-    res.write(`data: ${JSON.stringify({ type: 'tool_call', tool: 'web_search', input: { query } })}\n\n`);
+  // Fire all three searches in parallel — each uses Haiku for speed
+  searches.forEach(query =>
+    res.write(`data: ${JSON.stringify({ type: 'tool_call', tool: 'web_search', input: { query } })}\n\n`)
+  );
 
-    const result = await callClaude(
-      `Return the top 5 results for this search query as JSON: "${query}". Shape: { "results": [{ "title": "...", "url": "...", "summary": "2 sentence summary" }] }. Return only valid JSON, no prose.`
-    );
-
-    let preview = null;
-    try {
-      const parsed = JSON.parse(result);
-      preview = { results: parsed.results || [] };
-    } catch {
-      preview = { text: result.slice(0, 300) };
-    }
-    res.write(`data: ${JSON.stringify({ type: 'tool_result', tool: 'web_search', input: { query }, preview })}\n\n`);
-  }
+  const searchResults = await Promise.all(searches.map(query =>
+    callClaude(
+      `Return the top 5 results for this search query as JSON: "${query}". Shape: { "results": [{ "title": "...", "url": "...", "summary": "2 sentence summary" }] }. Return only valid JSON, no prose.`,
+      null,
+      'claude-haiku-4-5-20251001'
+    ).then(result => {
+      let preview;
+      try {
+        const parsed = JSON.parse(result);
+        preview = { results: parsed.results || [] };
+      } catch {
+        preview = { text: result.slice(0, 300) };
+      }
+      res.write(`data: ${JSON.stringify({ type: 'tool_result', tool: 'web_search', input: { query }, preview })}\n\n`);
+      return preview;
+    })
+  ));
 
   const systemPrompt = `You are a research agent. Produce clean, structured reports from your knowledge.
 
