@@ -368,7 +368,79 @@
     #blog-btn:hover   { background: #261f40; }
     #social-btn { background: #0f2318; color: #34d399; border-color: #1a4034; }
     #social-btn:hover { background: #132b1e; }
+    #all-btn    { background: #0a1f2a; color: #38bdf8; border-color: #0c3a52; }
+    #all-btn:hover    { background: #0d2535; }
     .action-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* ── All Three View ── */
+    #all-three-container { display: none; margin-top: 32px; }
+    #all-three-container.visible { display: block; }
+
+    .all-three-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .all-three-header span {
+      font-size: 0.72rem;
+      color: #444;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 600;
+    }
+
+    .all-three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .all-three-col {
+      background: #1a1a1a;
+      border: 1px solid #222;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .all-three-col-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid #222;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .all-three-col-header.report { color: #38bdf8; }
+    .all-three-col-header.blog   { color: #a78bfa; }
+    .all-three-col-header.social { color: #34d399; }
+
+    .all-three-col-body {
+      padding: 20px 24px;
+      line-height: 1.75;
+      max-height: 560px;
+      overflow-y: auto;
+    }
+
+    .all-three-col-body::-webkit-scrollbar { width: 4px; }
+    .all-three-col-body::-webkit-scrollbar-track { background: transparent; }
+    .all-three-col-body::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+
+    .all-three-col-body h1,
+    .all-three-col-body h2 { font-size: 0.92rem; font-weight: 700; color: #fff; margin: 20px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #222; }
+    .all-three-col-body h1:first-child,
+    .all-three-col-body h2:first-child { margin-top: 0; }
+    .all-three-col-body h3 { font-size: 0.88rem; font-weight: 600; color: #ddd; margin: 14px 0 6px; }
+    .all-three-col-body p  { color: #bbb; margin-bottom: 10px; font-size: 0.85rem; }
+    .all-three-col-body ul,
+    .all-three-col-body ol { padding-left: 18px; margin-bottom: 10px; }
+    .all-three-col-body li { color: #bbb; margin-bottom: 4px; font-size: 0.85rem; }
+    .all-three-col-body strong { color: #ddd; }
+    .all-three-col-body hr { border: none; border-top: 1px solid #222; margin: 16px 0; }
+    .all-three-col-body a  { color: #555; text-decoration: underline; }
 
     /* ── Secondary output (blog / social) ── */
     #secondary-container { display: none; margin-top: 32px; }
@@ -625,6 +697,28 @@
       <div class="action-bar" id="action-bar" style="display:none">
         <button class="action-btn" id="blog-btn" onclick="generateContent('blog')">✍️ Write Blog Post</button>
         <button class="action-btn" id="social-btn" onclick="generateContent('social')">📣 Write Social Posts</button>
+        <button class="action-btn" id="all-btn" onclick="showAllThree()">⚡ Show All Three</button>
+      </div>
+    </div>
+
+    <!-- All Three View -->
+    <div id="all-three-container">
+      <div class="all-three-header">
+        <span>Report · Blog · Social</span>
+      </div>
+      <div class="all-three-grid">
+        <div class="all-three-col">
+          <div class="all-three-col-header report">Report Summary</div>
+          <div class="all-three-col-body" id="all-report"></div>
+        </div>
+        <div class="all-three-col">
+          <div class="all-three-col-header blog">Blog Post</div>
+          <div class="all-three-col-body" id="all-blog"></div>
+        </div>
+        <div class="all-three-col">
+          <div class="all-three-col-header social">Social Posts</div>
+          <div class="all-three-col-body" id="all-social"></div>
+        </div>
       </div>
     </div>
 
@@ -658,6 +752,8 @@
 <script>
   let rawMarkdown = '';
   let rawSecondary = '';
+  let rawBlog = '';
+  let rawSocial = '';
   let stepCount = 0;
   let activeItem = null;
 
@@ -835,6 +931,8 @@
     // Reset
     rawMarkdown = '';
     rawSecondary = '';
+    rawBlog = '';
+    rawSocial = '';
     stepCount = 0;
     activeItem = null;
     document.getElementById('submit-btn').disabled = true;
@@ -843,6 +941,7 @@
     document.getElementById('action-bar').style.display = 'none';
     document.getElementById('secondary-container').classList.remove('visible');
     document.getElementById('secondary-output').innerHTML = '';
+    document.getElementById('all-three-container').classList.remove('visible');
     document.getElementById('activity-log').innerHTML = '<div class="activity-empty" id="empty-state">Steps will appear here when the agent runs.</div>';
     document.getElementById('step-count').textContent = '0 steps';
     setStatus('Starting agent...', true);
@@ -930,6 +1029,8 @@
           if (data.type === 'text') {
             rawSecondary += data.content;
             document.getElementById('secondary-output').innerHTML = marked.parse(rawSecondary);
+            if (type === 'blog') rawBlog = rawSecondary;
+            else rawSocial = rawSecondary;
           }
           if (data.type === 'saved') {
             addActivityItem({
@@ -958,6 +1059,98 @@
       blogBtn.disabled = false;
       socialBtn.disabled = false;
     }
+  }
+
+  // Extract TL;DR and Key Findings sections for the summary column
+  function extractSummary(md) {
+    const lines = md.split('\n');
+    const kept = [];
+    let inSection = false;
+    const wantedHeadings = /^##\s+(TL;DR|Key Findings|Key Findings & Takeaways)/i;
+    const stopHeadings = /^##\s+(Background|Main Findings|Sources)/i;
+
+    for (const line of lines) {
+      if (wantedHeadings.test(line)) { inSection = true; kept.push(line); continue; }
+      if (stopHeadings.test(line)) { inSection = false; continue; }
+      if (inSection) kept.push(line);
+    }
+    return kept.length ? kept.join('\n').trim() : md;
+  }
+
+  async function showAllThree() {
+    if (!rawMarkdown) return;
+
+    const allBtn = document.getElementById('all-btn');
+    allBtn.disabled = true;
+
+    document.getElementById('all-three-container').classList.add('visible');
+    document.getElementById('all-three-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // Report summary — always ready
+    document.getElementById('all-report').innerHTML = marked.parse(extractSummary(rawMarkdown));
+
+    // Generate blog if not already done
+    if (!rawBlog) {
+      document.getElementById('all-blog').innerHTML = '<p style="color:#444;font-size:0.82rem">Generating blog post...</p>';
+      try {
+        const r = await fetch('/blog', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ report: rawMarkdown, topic: document.getElementById('topic').value.trim() }),
+        });
+        const reader = r.body.getReader();
+        const decoder = new TextDecoder();
+        let buf = '';
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          const lines = buf.split('\n'); buf = lines.pop();
+          for (const line of lines) {
+            if (!line.startsWith('data: ')) continue;
+            const ev = JSON.parse(line.slice(6));
+            if (ev.type === 'text') { rawBlog += ev.content; document.getElementById('all-blog').innerHTML = marked.parse(rawBlog); }
+          }
+        }
+        rawSecondary = rawBlog;
+      } catch (err) {
+        document.getElementById('all-blog').innerHTML = `<p style="color:#e05252">Error: ${err.message}</p>`;
+      }
+    } else {
+      document.getElementById('all-blog').innerHTML = marked.parse(rawBlog);
+    }
+
+    // Generate social if not already done
+    if (!rawSocial) {
+      document.getElementById('all-social').innerHTML = '<p style="color:#444;font-size:0.82rem">Generating social posts...</p>';
+      try {
+        const r = await fetch('/social', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ report: rawMarkdown, topic: document.getElementById('topic').value.trim() }),
+        });
+        const reader = r.body.getReader();
+        const decoder = new TextDecoder();
+        let buf = '';
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          const lines = buf.split('\n'); buf = lines.pop();
+          for (const line of lines) {
+            if (!line.startsWith('data: ')) continue;
+            const ev = JSON.parse(line.slice(6));
+            if (ev.type === 'text') { rawSocial += ev.content; document.getElementById('all-social').innerHTML = marked.parse(rawSocial); }
+          }
+        }
+      } catch (err) {
+        document.getElementById('all-social').innerHTML = `<p style="color:#e05252">Error: ${err.message}</p>`;
+      }
+    } else {
+      document.getElementById('all-social').innerHTML = marked.parse(rawSocial);
+    }
+
+    allBtn.disabled = false;
   }
 
   function copyReport() {
