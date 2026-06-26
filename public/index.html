@@ -13,7 +13,153 @@
       background: #0f0f0f;
       color: #e8e8e8;
       min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
     }
+
+    /* ── Light mode overrides ── */
+    body.light { background: #f5f5f5; color: #1a1a1a; }
+    body.light #sidebar { border-right-color: #e0e0e0; background: #fff; }
+    body.light .sidebar-header { border-bottom-color: #e0e0e0; }
+    body.light .sidebar-header h2 { color: #aaa; }
+    body.light #step-count { background: #f0f0f0; border-color: #e0e0e0; color: #999; }
+    body.light .activity-item { border-bottom-color: #f0f0f0; }
+    body.light .activity-item:hover { background: #fafafa; }
+    body.light .activity-item.active { background: #f5f5f5; }
+    body.light .activity-summary { color: #999; }
+    body.light .activity-detail { background: #f9f9f9; border-color: #e8e8e8; }
+    body.light .activity-detail p { color: #999; }
+    body.light #sidebar-status { border-top-color: #e0e0e0; }
+    body.light #sidebar-status-text { color: #aaa; }
+    body.light .spinner { border-color: #ddd; border-top-color: #555; }
+    body.light .main-header h1 { color: #111; }
+    body.light .main-header p { color: #888; }
+    body.light .card { background: #fff; border-color: #e8e8e8; }
+    body.light input[type="text"],
+    body.light textarea,
+    body.light select { background: #f9f9f9; border-color: #e0e0e0; color: #1a1a1a; }
+    body.light input[type="text"]:focus,
+    body.light textarea:focus,
+    body.light select:focus { border-color: #bbb; }
+    body.light label { color: #aaa; }
+    body.light button#submit-btn { background: #111; color: #fff; }
+    body.light button#submit-btn:hover { opacity: 0.85; }
+    body.light #report { background: #fff; border-color: #e8e8e8; }
+    body.light #report h2 { color: #111; border-bottom-color: #eee; }
+    body.light #report p,
+    body.light #report li { color: #444; }
+    body.light #report strong { color: #222; }
+    body.light #report a { color: #888; }
+    body.light #report hr { border-top-color: #eee; }
+    body.light #report th { color: #999; border-bottom-color: #e8e8e8; }
+    body.light #report td { color: #444; border-bottom-color: #f0f0f0; }
+    body.light #copy-btn { background: #f5f5f5; color: #888; border-color: #e0e0e0; }
+    body.light #copy-btn:hover { background: #efefef; }
+    body.light .report-header span { color: #bbb; }
+    body.light #blog-btn   { background: #f3f0ff; color: #7c3aed; border-color: #c4b5fd; }
+    body.light #social-btn { background: #ecfdf5; color: #059669; border-color: #6ee7b7; }
+    body.light #all-btn    { background: #e0f2fe; color: #0284c7; border-color: #7dd3fc; }
+    body.light .all-three-col { background: #fff; border-color: #e8e8e8; }
+    body.light .all-three-col-header { border-bottom-color: #eee; }
+    body.light .all-three-col-body h1,
+    body.light .all-three-col-body h2 { color: #111; border-bottom-color: #eee; }
+    body.light .all-three-col-body h3 { color: #333; }
+    body.light .all-three-col-body p,
+    body.light .all-three-col-body li { color: #444; }
+    body.light .all-three-col-body strong { color: #222; }
+    body.light .all-three-col-body hr { border-top-color: #eee; }
+    body.light .all-three-header span { color: #bbb; }
+    body.light #secondary-output { background: #fff; border-color: #e8e8e8; }
+    body.light #secondary-output h1,
+    body.light #secondary-output h2 { color: #111; border-bottom-color: #eee; }
+    body.light #secondary-output p,
+    body.light #secondary-output li { color: #444; }
+    body.light #secondary-output strong { color: #222; }
+    body.light #secondary-label { color: #bbb; }
+    body.light #copy-secondary-btn { background: #f5f5f5; color: #888; border-color: #e0e0e0; }
+    body.light #copy-secondary-btn:hover { background: #efefef; }
+    body.light .chat-card { background: #fff; border-color: #e8e8e8; }
+    body.light .chat-header { border-bottom-color: #eee; }
+    body.light .chat-header span { color: #aaa; }
+    body.light #chat-new-btn { background: #f5f5f5; border-color: #e0e0e0; color: #999; }
+    body.light #chat-new-btn:hover { background: #efefef; color: #666; }
+    body.light .chat-bubble.user { background: #e8e8e8; color: #1a1a1a; }
+    body.light .chat-bubble.assistant { background: #fafafa; border-color: #e8e8e8; color: #444; }
+    body.light .chat-bubble.assistant p,
+    body.light .chat-bubble.assistant li { color: #444; }
+    body.light .chat-bubble.assistant strong { color: #222; }
+    body.light .chat-bubble.assistant code { background: #f0f0f0; color: #555; }
+    body.light .chat-bubble.thinking { color: #ccc; }
+    body.light .chat-empty { color: #ccc; }
+    body.light .chat-input-row { border-top-color: #eee; }
+    body.light #chat-input { background: #f9f9f9; border-color: #e0e0e0; color: #1a1a1a; }
+    body.light #chat-input:focus { border-color: #bbb; }
+    body.light #chat-send-btn { background: #111; color: #fff; }
+    body.light .result-title { color: #555; }
+    body.light .result-url { color: #aaa; }
+    body.light .result-summary { color: #aaa; }
+    body.light .result-list li { border-bottom-color: #f0f0f0; }
+
+    /* ── Progress bar ── */
+    #progress-wrap {
+      padding: 12px 16px 10px;
+      border-bottom: 1px solid #1e1e1e;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    #progress-wrap.visible { display: flex; }
+    #progress-label {
+      font-size: 0.68rem;
+      color: #444;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    #progress-label span:last-child { color: #555; font-weight: 400; text-transform: none; letter-spacing: 0; }
+    #progress-track {
+      height: 4px;
+      background: #1e1e1e;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    #progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6b9eff, #a78bfa);
+      border-radius: 2px;
+      transition: width 0.4s ease;
+    }
+    #progress-bar.done { background: #5cb87a; }
+    body.light #progress-wrap { border-bottom-color: #e0e0e0; }
+    body.light #progress-label { color: #bbb; }
+    body.light #progress-label span:last-child { color: #aaa; }
+    body.light #progress-track { background: #e8e8e8; }
+
+    /* ── Theme toggle button ── */
+    #theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 100;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 20px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      color: #666;
+      font-family: inherit;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #theme-toggle:hover { background: #222; color: #aaa; }
+    body.light #theme-toggle { background: #fff; border-color: #e0e0e0; color: #888; }
+    body.light #theme-toggle:hover { background: #f5f5f5; color: #555; }
 
     /* ── Layout ── */
     .app {
@@ -640,6 +786,7 @@
   </style>
 </head>
 <body>
+<button id="theme-toggle" onclick="toggleTheme()">☀️ Light</button>
 <div class="app">
 
   <!-- ── Sidebar ── -->
@@ -647,6 +794,10 @@
     <div class="sidebar-header">
       <h2>Activity</h2>
       <span id="step-count">0 steps</span>
+    </div>
+    <div id="progress-wrap">
+      <div id="progress-label"><span>Progress</span><span id="progress-pct">0%</span></div>
+      <div id="progress-track"><div id="progress-bar"></div></div>
     </div>
     <div id="activity-log">
       <div class="activity-empty" id="empty-state">Steps will appear here when the agent runs.</div>
@@ -750,6 +901,42 @@
 </div>
 
 <script>
+  // ── Progress bar ──
+  let searchCallCount = 0;
+  let searchResultCount = 0;
+
+  function setProgress(pct, label) {
+    const wrap = document.getElementById('progress-wrap');
+    const bar  = document.getElementById('progress-bar');
+    const txt  = document.getElementById('progress-pct');
+    wrap.classList.add('visible');
+    bar.style.width = pct + '%';
+    txt.textContent = Math.round(pct) + '%';
+    if (pct >= 100) bar.classList.add('done');
+    else bar.classList.remove('done');
+  }
+
+  function resetProgress() {
+    searchCallCount = 0;
+    searchResultCount = 0;
+    document.getElementById('progress-wrap').classList.remove('visible');
+    document.getElementById('progress-bar').style.width = '0%';
+    document.getElementById('progress-bar').classList.remove('done');
+    document.getElementById('progress-pct').textContent = '0%';
+  }
+
+  // ── Theme ──
+  function applyTheme(light) {
+    document.body.classList.toggle('light', light);
+    document.getElementById('theme-toggle').textContent = light ? '🌙 Dark' : '☀️ Light';
+  }
+  function toggleTheme() {
+    const isLight = document.body.classList.toggle('light');
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    document.getElementById('theme-toggle').textContent = isLight ? '🌙 Dark' : '☀️ Light';
+  }
+  applyTheme(localStorage.getItem('theme') === 'light');
+
   let rawMarkdown = '';
   let rawSecondary = '';
   let rawBlog = '';
@@ -808,6 +995,9 @@
   function handleEvent(data) {
     if (data.type === 'tool_call') {
       if (data.tool === 'web_search') {
+        searchCallCount++;
+        // 3 searches span 10%→30% (each +~6.7%)
+        setProgress(5 + searchCallCount * 8.3);
         addActivityItem({
           icon: '🔍',
           typeLabel: 'Search',
@@ -832,6 +1022,12 @@
     if (data.type === 'tool_result') {
       const items = document.querySelectorAll('.activity-item');
       const lastItem = items[items.length - 1];
+
+      if (data.tool === 'web_search') {
+        searchResultCount++;
+        // 3 results span 35%→75% (each +~13.3%)
+        setProgress(35 + searchResultCount * 13.3);
+      }
 
       if (data.tool === 'web_search' && data.preview?.results?.length) {
         const resultsHtml = `
@@ -873,6 +1069,7 @@
 
     if (data.type === 'text') {
       if (!rawMarkdown) {
+        setProgress(82);
         addActivityItem({
           icon: '✍️',
           typeLabel: 'Writing',
@@ -888,6 +1085,7 @@
     }
 
     if (data.type === 'saved') {
+      setProgress(95);
       addActivityItem({
         icon: '💾',
         typeLabel: 'Saved',
@@ -898,6 +1096,7 @@
     }
 
     if (data.type === 'done') {
+      setProgress(100);
       addActivityItem({
         icon: '🎉',
         typeLabel: 'Done',
@@ -944,7 +1143,9 @@
     document.getElementById('all-three-container').classList.remove('visible');
     document.getElementById('activity-log').innerHTML = '<div class="activity-empty" id="empty-state">Steps will appear here when the agent runs.</div>';
     document.getElementById('step-count').textContent = '0 steps';
+    resetProgress();
     setStatus('Starting agent...', true);
+    setProgress(5);
 
     addActivityItem({
       icon: '🚀',
